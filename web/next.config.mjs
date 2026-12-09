@@ -7,6 +7,6 @@ const config = {
   images: { unoptimized: true },
   ...(isStatic
     ? { output: "export", basePath, assetPrefix: basePath, trailingSlash: true }
-    : { output: "standalone" }),
+    : process.env.BUILD_STANDALONE === "1" ? { output: "standalone" } : {}),
 };
 export default config;

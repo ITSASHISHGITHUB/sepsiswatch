@@ -1,0 +1,10 @@
+# Serving dependencies only (no xgboost / scikit-learn: api/ does not import them).
+--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi
+uvicorn[standard]
+numpy
+pandas
+httpx
+pydantic
+# CPU-only wheel: pip picks 2.15.0+cpu from the extra index, keeping the image small for Render's 512 MB plan.
+torch==2.15.0

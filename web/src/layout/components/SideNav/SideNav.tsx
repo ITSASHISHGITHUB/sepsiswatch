@@ -1,12 +1,12 @@
 "use client";
-import { Box, Drawer, List, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
+import { Box, Drawer, Typography, List, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
 import { ChartBar, House, Info, Pulse } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useAppDispatch, useAppSelector } from "@/lib/store";
 import { closeNav } from "@/lib/store/slices/ui.slice";
-import { NAV_ITEMS } from "@/utils/constants";
+import { MODE_LABEL, NAV_ITEMS } from "@/utils/constants";
 
 const ICONS: Record<string, ReactNode> = { house: <House size={20} />, pulse: <Pulse size={20} />, chart: <ChartBar size={20} />, info: <Info size={20} /> };
 export const NAV_WIDTH = 220;
@@ -23,6 +23,7 @@ function Items() {
           <ListItemText primary={i.label} slotProps={{ primary: { sx: { fontWeight: 600, fontSize: "0.9rem" } } }} />
         </ListItemButton>
       ))}
+      <Typography variant="caption" color="text.secondary" sx={{ display: "block", px: 1.5, pt: 2 }}>{MODE_LABEL}</Typography>
     </List>
   );
 }

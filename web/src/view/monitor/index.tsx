@@ -5,7 +5,8 @@ import AlertNote from "@/components/ai/AlertNote/AlertNote";
 import PageHeader from "@/components/typography/PageHeader/PageHeader";
 import PatientCard from "@/components/patient/PatientCard/PatientCard";
 import { useReplay } from "@/hooks/Replay.hook";
-import { explainAlert } from "@/services/api/api.service";
+import ServerWaking from "@/components/feedback/ServerWaking/ServerWaking";
+import { explainAlert, warmUp } from "@/services/api/api.service";
 import type { AlertNoteData } from "@/services/demo/interfaces/demo.interface";
 import { IS_LIVE } from "@/utils/constants";
 import Controls from "./components/Controls";
@@ -18,6 +19,8 @@ export default function MonitorView() {
   const alerts = r.patients.filter((p) => p.alerting).length;
   const maxLen = useMemo(() => (r.data ? r.maxHour + 1 : 48), [r.data, r.maxHour]);
 
+  useEffect(() => { if (IS_LIVE) warmUp(); }, []);
+
   const selId = selected?.id, selAlert = selected?.alertHour, selAlerting = selected?.alerting;
   useEffect(() => {
     if (!IS_LIVE || !selId || !selAlerting || selAlert == null) return;
@@ -25,11 +28,12 @@ export default function MonitorView() {
     explainAlert(selId, selAlert).then((n) => setLiveNote({ id: selId, note: n })).catch(() => setLiveNote(null)).finally(() => setNoteLoading(false));
   }, [selId, selAlerting, selAlert]);
 
-  const note = IS_LIVE ? (liveNote?.id === selId ? liveNote.note : null) : selected?.note ?? null;
+  const note = IS_LIVE ? (liveNote && liveNote.id === selId ? liveNote.note : null) : selected?.note ?? null;
 
   return (
     <Box sx={{ display: "grid", gap: 3 }}>
       <PageHeader title="Live ward monitor" subtitle="Replay of held-out ICU stays, one ICU hour at a time. Patients are sorted by current risk." />
+      {IS_LIVE && <ServerWaking />}
       {r.loading && <CircularProgress aria-label="Loading" />}
       {r.error && <Alert severity="error">Could not load data: {r.error}</Alert>}
       {r.data && (

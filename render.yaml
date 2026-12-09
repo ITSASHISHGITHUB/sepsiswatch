@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: sepsiswatch-api
+    runtime: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: GROQ_API_KEY
+        sync: false # optional: without it alert notes use the template fallback
+      - key: CORS_ORIGINS
+        value: "*" # set to your Vercel URL(s), comma-separated
+
+  - type: web
+    name: sepsiswatch-gateway
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: gateway
+    buildCommand: npm ci && npm run build
+    startCommand: node dist/main.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: AI_SERVICE_URL
+        fromService:
+          type: web
+          name: sepsiswatch-api
+          property: host # bare host; the gateway builds https://<host>.onrender.com if it has no scheme or dot
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*" # set to your Vercel URL(s), comma-separated

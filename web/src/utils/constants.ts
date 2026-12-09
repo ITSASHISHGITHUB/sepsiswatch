@@ -21,3 +21,4 @@ export const NAV_ITEMS = [
   { href: "/results", label: "Results", icon: "chart" },
   { href: "/about", label: "About", icon: "info" },
 ] as const;
+export const MODE_LABEL = IS_LIVE ? "Live: Next.js on Vercel → NestJS gateway → FastAPI on Render" : "Static demo: precomputed on real models, no server";
