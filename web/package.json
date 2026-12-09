@@ -1,0 +1,34 @@
+{
+  "name": "sepsiswatch-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@mui/material": "^9.6.0",
+    "@mui/material-nextjs": "^9.6.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@reduxjs/toolkit": "^2.16.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
+    "sass": "^1.109.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}
